@@ -173,6 +173,25 @@
           markers.forEach((item) => item.setAttribute("aria-expanded", "false"));
           marker.setAttribute("aria-expanded", String(!wasExpanded));
           locationNote.textContent = wasExpanded ? "" : marker.dataset.title;
+          if (!wasExpanded) {
+            const mapFrame = marker.parentElement;
+            const mapRect = mapFrame.getBoundingClientRect();
+            const markerRect = marker.getBoundingClientRect();
+            const markerX = markerRect.left + markerRect.width / 2 - mapRect.left;
+            const markerY = markerRect.top + markerRect.height / 2 - mapRect.top;
+            const noteGap = markerRect.width / 2 + 10;
+            const availableRight = mapRect.width - markerX - noteGap;
+            const availableLeft = markerX - noteGap;
+            const side = availableRight >= availableLeft ? "right" : "left";
+            locationNote.dataset.side = side;
+            locationNote.style.setProperty("--note-x", `${markerX}px`);
+            locationNote.style.setProperty("--note-y", `${markerY}px`);
+            locationNote.style.setProperty("--note-gap", `${noteGap}px`);
+            locationNote.style.setProperty(
+              "--note-max-width",
+              `${Math.max(100, side === "right" ? availableRight : availableLeft)}px`
+            );
+          }
           locationNote.classList.toggle("visible", !wasExpanded);
         });
       });
