@@ -1,4 +1,39 @@
 (function () {
+  const heroImages = document.querySelectorAll(
+    ".hero-background, .characters-hero-image, .book-gallery img, .map-art, .tiktok-author-portrait img"
+  );
+
+  heroImages.forEach((image) => {
+    const host = image.closest(".hero, .characters-hero, .book-cover, .map-frame, .tiktok-author-portrait");
+    if (!host) return;
+
+    host.classList.add("hero-image-host");
+    const progress = document.createElement("span");
+    progress.className = "hero-image-loadbar";
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", `${image.alt || "Hero"} image loading`);
+    host.append(progress);
+
+    const finishLoading = (failed) => {
+      host.classList.remove("is-image-loading");
+      host.classList.toggle("has-image-error", failed);
+      if (failed) {
+        progress.classList.add("is-error");
+        progress.textContent = "Image failed to load";
+      } else {
+        progress.remove();
+      }
+    };
+
+    if (image.complete) {
+      finishLoading(image.naturalWidth === 0);
+    } else {
+      host.classList.add("is-image-loading");
+      image.addEventListener("load", () => finishLoading(false), { once: true });
+      image.addEventListener("error", () => finishLoading(true), { once: true });
+    }
+  });
+
   if (document.body.classList.contains("home-page")) {
 
       const menuButton = document.querySelector(".menu-button");
