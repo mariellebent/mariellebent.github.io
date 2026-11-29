@@ -968,6 +968,7 @@ body.realm-page .location-note {
 }
 body.realm-page .location-note[data-side="left"] { transform: translate(calc(-100% - var(--note-gap, 29px)), -50%); }
 body.realm-page .location-note.visible { transform: translate(var(--note-gap, 29px), -50%); }
+body.realm-page .god-card-portrait img { aspect-ratio: 4 / 5; }
 body.realm-page .location-note[data-side="left"].visible { transform: translate(calc(-100% - var(--note-gap, 29px)), -50%); }
 
 body.realm-page .map-art { height: 100%; object-fit: cover; }
