@@ -229,7 +229,7 @@ body.home-page {
         text-align: center;
         background:
           linear-gradient(90deg, rgba(10, 8, 16, .68), rgba(10, 8, 16, .62)),
-          url("images/Newsletterbg (1).jpg") center / cover no-repeat;
+          url("images/optimized/newhero-hero.webp") center / cover no-repeat;
       }body.home-page .newsletter h2 { margin-bottom: 3px; color: var(--gold); font-size: clamp(31px, 4.5vw, 44px); font-weight: 500; line-height: 1; text-transform: uppercase; }body.home-page .newsletter .promise { margin-bottom: 20px; font-size: 22px; font-style: italic; }body.home-page .newsletter p:not(.promise) { max-width: 600px; margin-bottom: 22px; color: #ddd4cf; font-size: 18px; line-height: 1.2; }body.home-page .newsletter .button { min-width: 180px; }body.home-page footer {
         padding: 14px 16px;
         background: var(--ink);
@@ -469,7 +469,7 @@ body.book-page {
         grid-template-columns: 1.2fr .9fr;
         align-items: center;
         gap: 20px;
-      }body.book-page .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }body.book-page .reveal.is-visible { opacity: 1; transform: translateY(0); }body.book-page .character-image { width: 100%; aspect-ratio: 1.5; object-fit: cover; }body.book-page .character-copy { padding: 10px; text-align: center; }body.book-page .character-copy h2 { font-size: clamp(29px, 4.5vw, 40px); }body.book-page .character-copy .epithet { margin-bottom: 20px; font-size: 16px; font-style: italic; }body.book-page .character-copy p:not(.epithet) { margin-bottom: 20px; color: #d5ccc4; font-size: 15px; }body.book-page footer { min-height: 54px; color: #9e958b; text-align: center; font-size: 13px; }body.book-page :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }@media (max-width: 760px) {body.book-page .page-header, body.book-page .page-main { width: min(100% - 40px, 520px); }body.book-page .trilogy-intro { padding-top: 18px; padding-bottom: 38px; }body.book-page .title-row { gap: 8px; }body.book-page .title-row::before, body.book-page .title-row::after { width: 20px; }body.book-page .title-row h1 { font-size: clamp(23px, 5.6vw, 35px); white-space: normal; }body.book-page .title-row h1::before, body.book-page .title-row h1::after { display: none; }body.book-page .book-gallery { min-height: 225px; gap: 12px; }body.book-page .gallery-book { width: 28%; }body.book-page .gallery-book.featured { width: 34%; }body.book-page .book-detail { grid-template-columns: 90px 1fr; gap: 14px; padding: 14px; border-radius: 20px; }body.book-page .book-detail-cover { width: 90px; }body.book-page .book-facts { grid-column: 1 / -1; border-top: 1px solid #514638; padding-top: 12px; }body.book-page .book-facts h3 { display: inline-block; margin-right: 12px; }body.book-page .book-facts h3:first-child { margin-top: 12px; }body.book-page .coming-book, body.book-page .coming-book.third {
+      }body.book-page .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }body.book-page .reveal.is-visible { opacity: 1; transform: translateY(0); }body.book-page .character-copy { padding: 10px; text-align: center; }body.book-page .character-copy h2 { font-size: clamp(29px, 4.5vw, 40px); }body.book-page .character-copy .epithet { margin-bottom: 20px; font-size: 16px; font-style: italic; }body.book-page .character-copy p:not(.epithet) { margin-bottom: 20px; color: #d5ccc4; font-size: 15px; }body.book-page footer { min-height: 54px; color: #9e958b; text-align: center; font-size: 13px; }body.book-page :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }@media (max-width: 760px) {body.book-page .page-header, body.book-page .page-main { width: min(100% - 40px, 520px); }body.book-page .trilogy-intro { padding-top: 18px; padding-bottom: 38px; }body.book-page .title-row { gap: 8px; }body.book-page .title-row::before, body.book-page .title-row::after { width: 20px; }body.book-page .title-row h1 { font-size: clamp(23px, 5.6vw, 35px); white-space: normal; }body.book-page .title-row h1::before, body.book-page .title-row h1::after { display: none; }body.book-page .book-gallery { min-height: 225px; gap: 12px; }body.book-page .gallery-book { width: 28%; }body.book-page .gallery-book.featured { width: 34%; }body.book-page .book-detail { grid-template-columns: 90px 1fr; gap: 14px; padding: 14px; border-radius: 20px; }body.book-page .book-detail-cover { width: 90px; }body.book-page .book-facts { grid-column: 1 / -1; border-top: 1px solid #514638; padding-top: 12px; }body.book-page .book-facts h3 { display: inline-block; margin-right: 12px; }body.book-page .book-facts h3:first-child { margin-top: 12px; }body.book-page .coming-book, body.book-page .coming-book.third {
           min-height: 155px;
           grid-template-columns: 80px 1fr;
           gap: 14px;
@@ -1203,6 +1203,12 @@ body.book-page .world-card .button {
   }
 }
 
+body.book-page .character-section {
+  background:
+    linear-gradient(90deg, rgba(3, 10, 16, .5), rgba(3, 10, 16, .78)),
+    url("images/optimized/newhero-hero.webp") center / cover no-repeat;
+}
+
 body.book-page .character-image {
   width: auto;
   max-width: 100%;
@@ -1211,25 +1217,11 @@ body.book-page .character-image {
   object-fit: contain;
 }
 
-body.book-page .character-section {
-  background: rgba(7, 12, 18, .88);
-}
-
 body.book-page .character-section .character-image {
   width: 100%;
-  max-height: none;
-  aspect-ratio: 1.2;
-  object-fit: cover;
-  border-radius: 16px;
-  -webkit-mask-image: linear-gradient(to right, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 68%, transparent 100%);
-}
-
-@media (max-width: 760px) {
-  body.book-page .character-section .character-image {
-    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
-  }
+  max-height: 360px;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
     
