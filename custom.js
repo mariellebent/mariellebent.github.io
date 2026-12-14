@@ -34,6 +34,27 @@
     }
   });
 
+  const newsletter = document.querySelector(".newsletter");
+  if (newsletter) {
+    const customizeSignupForm = () => {
+      const submitButton = newsletter.querySelector(
+        '[data-form="900ccd10-f745-11f1-9a9f-6b81a65201a5"] input[type="submit"]'
+      );
+      if (!submitButton) return false;
+
+      submitButton.value = "Enter the shadows";
+      submitButton.setAttribute("aria-label", "Enter the shadows");
+      return true;
+    };
+
+    if (!customizeSignupForm()) {
+      const formObserver = new MutationObserver(() => {
+        if (customizeSignupForm()) formObserver.disconnect();
+      });
+      formObserver.observe(newsletter, { childList: true, subtree: true });
+    }
+  }
+
   if (document.body.classList.contains("home-page")) {
 
       const menuButton = document.querySelector(".menu-button");
@@ -86,7 +107,7 @@
           menuButton.focus();
         }
       });
-    
+
   }
 
   if (document.body.classList.contains("book-page")) {
